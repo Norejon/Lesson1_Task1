@@ -72,10 +72,12 @@
 
 //5
 Person person1 = new Person("Nazar", 25);
-Person person2 = new Person("Anna", 22);
+Person person2 = new Person("Anna", 23);
+Person person3 = new Person("George", 32);
 
-person1.Introduce();
+
 person2.Introduce();
+person3.Introduce();
 class Person
 {
     public string Name;
