@@ -135,33 +135,59 @@
 
 //lesson 2 - task 3
 
+// using System;
+// using System.Collections.Generic;
+// using System.Linq; 
+
+// string text = "apple banana apple cherry banana apple";
+
+// string[] words = text.Split(' ');
+
+// Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+
+// foreach (string word in words)
+// {
+//     if (wordCounts.ContainsKey(word))
+//     {
+//         // Якщо слово вже є в словнику, збільшуємо його лічильник на 1
+//         wordCounts[word]++;
+//     }
+//     else
+//     {
+//         // Якщо слова ще немає, додаємо його і кажемо, що зустріли 1-й раз
+//         wordCounts[word] = 1;
+//     }
+// }
+
+// var sortedWords = wordCounts.OrderByDescending(pair => pair.Value);
+
+// foreach (var pair in sortedWords)
+// {
+//     Console.WriteLine($"{pair.Key}={pair.Value}");
+// }
+
+//lesson 2 task 4
+
 using System;
 using System.Collections.Generic;
-using System.Linq; // Обов'язково для сортування OrderByDescending
 
-string text = "apple banana apple cherry banana apple";
+// Create 2 groups of students
+HashSet<string> group1 = ["Олег", "Аня", "Петро", "Юля"];
+HashSet<string> group2 = ["Юля", "Максим", "Олег", "Світлана"];
 
-string[] words = text.Split(' ');
+Console.WriteLine("--- Задача 4: HashSet ---");
 
-Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+// Students that are in both groups
+HashSet<string> bothGroups = new HashSet<string>(group1);
+bothGroups.IntersectWith(group2);
+Console.WriteLine($"В обох групах: {string.Join(", ", bothGroups)}");
 
-foreach (string word in words)
-{
-    if (wordCounts.ContainsKey(word))
-    {
-        // Якщо слово вже є в словнику, збільшуємо його лічильник на 1
-        wordCounts[word]++;
-    }
-    else
-    {
-        // Якщо слова ще немає, додаємо його і кажемо, що зустріли 1-й раз
-        wordCounts[word] = 1;
-    }
-}
+// Students only from first groups
+HashSet<string> onlyFirstGroup = new HashSet<string>(group1);
+onlyFirstGroup.ExceptWith(group2);
+Console.WriteLine($"Тільки в першій групі: {string.Join(", ", onlyFirstGroup)}");
 
-var sortedWords = wordCounts.OrderByDescending(pair => pair.Value);
-
-foreach (var pair in sortedWords)
-{
-    Console.WriteLine($"{pair.Key}={pair.Value}");
-}
+// 3. All unique students
+HashSet<string> allUnique = new HashSet<string>(group1);
+allUnique.UnionWith(group2);
+Console.WriteLine($"Всі унікальні студенти: {string.Join(", ", allUnique)}");
