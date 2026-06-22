@@ -80,13 +80,10 @@ person2.Introduce();
 person3.Introduce();
 class Person
 {
-    // Властивість Name з init-аксесором
     public string Name { get; init; }
 
-    // Приватне поле для зберігання реального значення віку (backing field)
     private int _age;
 
-    // Властивість Age з валідацією
     public int Age
     {
         get { return _age; }
@@ -94,18 +91,16 @@ class Person
         { 
             if (value < 0)
             {
-                // Валідація: якщо вік менше 0, можемо або ігнорувати, або викидати помилку
                 throw new ArgumentException("Вік не може бути від'ємним!"); 
             }
             _age = value; 
         }
     }
 
-    // Конструктор
     public Person(string name, int age)
     {
         Name = name;
-        Age = age; // Тут спрацює наш set і перевірить вік
+        Age = age; 
     }
 
     public void Introduce()
