@@ -194,19 +194,55 @@
 
 //lesson 2 task 5
 
+// using System;
+
+// int a = 5, b = 10;
+// Swap(ref a, ref b);
+// Console.WriteLine($"a={a}, b={b}"); 
+
+// string x = "hello", y = "world";
+// Swap(ref x, ref y);
+// Console.WriteLine($"x={x}, y={y}"); 
+
+// static void Swap<T>(ref T first, ref T second)
+// {
+//     T temp = first;
+//     first = second;
+//     second = temp;
+// }
+
+
+//lesson 2 task 6
+
 using System;
+using System.Collections.Generic;
 
-int a = 5, b = 10;
-Swap(ref a, ref b);
-Console.WriteLine($"a={a}, b={b}"); 
+var plates = new MyStack<string>();
+plates.Push("Тарілка 1");
+plates.Push("Тарілка 2");
+plates.Push("Тарілка 3 (Верхня)");
 
-string x = "hello", y = "world";
-Swap(ref x, ref y);
-Console.WriteLine($"x={x}, y={y}"); 
+Console.WriteLine($"Дивимось на верхню (Peek): {plates.Peek()}"); 
+Console.WriteLine($"Беремо верхню (Pop): {plates.Pop()}");       
+Console.WriteLine($"Чи порожній стек? {plates.IsEmpty}");        
 
-static void Swap<T>(ref T first, ref T second)
+
+class MyStack<T>
 {
-    T temp = first;
-    first = second;
-    second = temp;
+    private readonly List<T> _items = new(); 
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public void Push(T item) => _items.Add(item); 
+
+    public T Pop()
+    {
+        T item = Peek(); 
+        _items.RemoveAt(_items.Count - 1);
+        return item;
+    }
+
+    public T Peek() => IsEmpty 
+        ? throw new InvalidOperationException("Стек порожній!")
+        : _items[^1];
 }
