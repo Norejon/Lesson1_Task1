@@ -168,26 +168,45 @@
 
 //lesson 2 task 4
 
+// using System;
+// using System.Collections.Generic;
+
+// // Create 2 groups of students
+// HashSet<string> group1 = ["Олег", "Аня", "Петро", "Юля"];
+// HashSet<string> group2 = ["Юля", "Максим", "Олег", "Світлана"];
+
+// Console.WriteLine("--- Задача 4: HashSet ---");
+
+// // Students that are in both groups
+// HashSet<string> bothGroups = new HashSet<string>(group1);
+// bothGroups.IntersectWith(group2);
+// Console.WriteLine($"В обох групах: {string.Join(", ", bothGroups)}");
+
+// // Students only from first groups
+// HashSet<string> onlyFirstGroup = new HashSet<string>(group1);
+// onlyFirstGroup.ExceptWith(group2);
+// Console.WriteLine($"Тільки в першій групі: {string.Join(", ", onlyFirstGroup)}");
+
+// // 3. All unique students
+// HashSet<string> allUnique = new HashSet<string>(group1);
+// allUnique.UnionWith(group2);
+// Console.WriteLine($"Всі унікальні студенти: {string.Join(", ", allUnique)}");
+
+//lesson 2 task 5
+
 using System;
-using System.Collections.Generic;
 
-// Create 2 groups of students
-HashSet<string> group1 = ["Олег", "Аня", "Петро", "Юля"];
-HashSet<string> group2 = ["Юля", "Максим", "Олег", "Світлана"];
+int a = 5, b = 10;
+Swap(ref a, ref b);
+Console.WriteLine($"a={a}, b={b}"); 
 
-Console.WriteLine("--- Задача 4: HashSet ---");
+string x = "hello", y = "world";
+Swap(ref x, ref y);
+Console.WriteLine($"x={x}, y={y}"); 
 
-// Students that are in both groups
-HashSet<string> bothGroups = new HashSet<string>(group1);
-bothGroups.IntersectWith(group2);
-Console.WriteLine($"В обох групах: {string.Join(", ", bothGroups)}");
-
-// Students only from first groups
-HashSet<string> onlyFirstGroup = new HashSet<string>(group1);
-onlyFirstGroup.ExceptWith(group2);
-Console.WriteLine($"Тільки в першій групі: {string.Join(", ", onlyFirstGroup)}");
-
-// 3. All unique students
-HashSet<string> allUnique = new HashSet<string>(group1);
-allUnique.UnionWith(group2);
-Console.WriteLine($"Всі унікальні студенти: {string.Join(", ", allUnique)}");
+static void Swap<T>(ref T first, ref T second)
+{
+    T temp = first;
+    first = second;
+    second = temp;
+}
