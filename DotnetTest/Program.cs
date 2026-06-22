@@ -70,42 +70,98 @@
 //     Console.WriteLine(n);
 // }
 
-//5
-Person person1 = new Person("Nazar", 25);
-Person person2 = new Person("Anna", 23);
-Person person3 = new Person("George", 32);
+//lesson 2 - task 1
+// Person person1 = new Person("Nazar", 25);
+// Person person2 = new Person("Anna", 23);
+// Person person3 = new Person("George", 32);
 
 
-person2.Introduce();
-person3.Introduce();
-class Person
+// person2.Introduce();
+// person3.Introduce();
+// class Person
+// {
+//     public string Name { get; init; }
+
+//     private int _age;
+
+//     public int Age
+//     {
+//         get { return _age; }
+//         set 
+//         { 
+//             if (value < 0)
+//             {
+//                 throw new ArgumentException("Вік не може бути від'ємним!"); 
+//             }
+//             _age = value; 
+//         }
+//     }
+
+//     public Person(string name, int age)
+//     {
+//         Name = name;
+//         Age = age; 
+//     }
+
+//     public void Introduce()
+//     {
+//         Console.WriteLine($"Привіт, я {Name}, мені {Age} років");
+//     }
+// }
+
+
+// //lesson 2 - task 2
+// class BankAccount
+// {
+//     // 1. field is private because of balance have to be private
+//     private decimal _balance;
+
+//     // 2. This property must be public to know who owns it for operations
+//     public string Owner { get; init; }
+
+//     // 3. This property must be public because client should able to check his balance
+//     public decimal Balance => _balance;
+
+//     // 4. This operation must be public because it is a direct transaction of the client
+//     public void Deposit(decimal amount) { _balance += amount; }
+
+//     // 5. This operation must be public because it is a direct transaction of the client
+//     public void Withdraw(decimal amount) { _balance -= amount; }
+
+//     // 6. It should be private, because it is an internal logic
+//     private void RecalculateInterest()
+//     { /* внутрішня логіка */ }
+// }
+
+//lesson 2 - task 3
+
+using System;
+using System.Collections.Generic;
+using System.Linq; // Обов'язково для сортування OrderByDescending
+
+string text = "apple banana apple cherry banana apple";
+
+string[] words = text.Split(' ');
+
+Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+
+foreach (string word in words)
 {
-    public string Name { get; init; }
-
-    private int _age;
-
-    public int Age
+    if (wordCounts.ContainsKey(word))
     {
-        get { return _age; }
-        set 
-        { 
-            if (value < 0)
-            {
-                throw new ArgumentException("Вік не може бути від'ємним!"); 
-            }
-            _age = value; 
-        }
+        // Якщо слово вже є в словнику, збільшуємо його лічильник на 1
+        wordCounts[word]++;
     }
-
-    public Person(string name, int age)
+    else
     {
-        Name = name;
-        Age = age; 
-    }
-
-    public void Introduce()
-    {
-        Console.WriteLine($"Привіт, я {Name}, мені {Age} років");
+        // Якщо слова ще немає, додаємо його і кажемо, що зустріли 1-й раз
+        wordCounts[word] = 1;
     }
 }
 
+var sortedWords = wordCounts.OrderByDescending(pair => pair.Value);
+
+foreach (var pair in sortedWords)
+{
+    Console.WriteLine($"{pair.Key}={pair.Value}");
+}
