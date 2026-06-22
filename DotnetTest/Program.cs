@@ -214,35 +214,74 @@
 
 //lesson 2 task 6
 
+// using System;
+// using System.Collections.Generic;
+
+// var plates = new MyStack<string>();
+// plates.Push("Тарілка 1");
+// plates.Push("Тарілка 2");
+// plates.Push("Тарілка 3 (Верхня)");
+
+// Console.WriteLine($"Дивимось на верхню (Peek): {plates.Peek()}"); 
+// Console.WriteLine($"Беремо верхню (Pop): {plates.Pop()}");       
+// Console.WriteLine($"Чи порожній стек? {plates.IsEmpty}");        
+
+
+// class MyStack<T>
+// {
+//     private readonly List<T> _items = new(); 
+
+//     public bool IsEmpty => _items.Count == 0;
+
+//     public void Push(T item) => _items.Add(item); 
+
+//     public T Pop()
+//     {
+//         T item = Peek(); 
+//         _items.RemoveAt(_items.Count - 1);
+//         return item;
+//     }
+
+//     public T Peek() => IsEmpty 
+//         ? throw new InvalidOperationException("Стек порожній!")
+//         : _items[^1];
+// }
+
+//lesson 2 task 7
+
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
-var plates = new MyStack<string>();
-plates.Push("Тарілка 1");
-plates.Push("Тарілка 2");
-plates.Push("Тарілка 3 (Верхня)");
-
-Console.WriteLine($"Дивимось на верхню (Peek): {plates.Peek()}"); 
-Console.WriteLine($"Беремо верхню (Pop): {plates.Pop()}");       
-Console.WriteLine($"Чи порожній стек? {plates.IsEmpty}");        
-
-
-class MyStack<T>
+var students = new List<Student>
 {
-    private readonly List<T> _items = new(); 
+    new("Олег", 85),
+    new("Юля", 92),
+    new("Влад", 78),
+    new("Аня", 92),
+    new("Петро", 65),
+};
 
-    public bool IsEmpty => _items.Count == 0;
+var goodStudents = students.Where(s => s.Grade > 80);
+Console.WriteLine("Оцінка > 80:");
+foreach (var s in goodStudents) Console.WriteLine($"- {s.Name}: {s.Grade}");
 
-    public void Push(T item) => _items.Add(item); 
+var sortedNames = students.OrderByDescending(s => s.Grade).Select(s => s.Name);
+Console.WriteLine("\nІмена від найкращого до найгіршого:");
+Console.WriteLine(string.Join(", ", sortedNames));
 
-    public T Pop()
-    {
-        T item = Peek(); 
-        _items.RemoveAt(_items.Count - 1);
-        return item;
-    }
+double averageGrade = students.Average(s => s.Grade);
+Console.WriteLine($"\nСередня оцінка: {averageGrade}");
 
-    public T Peek() => IsEmpty 
-        ? throw new InvalidOperationException("Стек порожній!")
-        : _items[^1];
+var topStudent = students.MaxBy(s => s.Grade);
+Console.WriteLine($"\nНайкращий студент: {topStudent?.Name} ({topStudent?.Grade})");
+
+var groupedStudents = students.GroupBy(s => s.Grade);
+Console.WriteLine("\nГрупування по оцінці:");
+foreach (var group in groupedStudents)
+{
+
+    var namesInGroup = string.Join(", ", group.Select(s => s.Name));
+    Console.WriteLine($"{{ {group.Key}: [{namesInGroup}] }}");
 }
+record Student(string Name, int Grade);
