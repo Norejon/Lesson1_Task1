@@ -256,8 +256,8 @@ using System.Linq;
 var students = new List<Student>
 {
     new("Олег", 85),
-    new("Юля", 92),
-    new("Влад", 78),
+    new("Юля", 93),
+    new("Влад", 91),
     new("Аня", 92),
     new("Петро", 65),
 };

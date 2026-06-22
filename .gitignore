@@ -482,3 +482,22 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Скомпілований код та бінарники
+bin/
+obj/
+out/
+
+# Файли конфігурації VS Code та IDE
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Системні файли Ubuntu / Linux
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
