@@ -42,7 +42,7 @@
 //     {
 //         return $"Привіт {name}";
 //     }
-    
+
 //     static void Main(string[] args)
 //     {
 //         int sum = Add(3,5);
@@ -249,39 +249,39 @@
 
 //lesson 2 task 7
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
+// using System;
+// using System.Collections.Generic;
+// using System.Linq;
 
-var students = new List<Student>
-{
-    new("Олег", 85),
-    new("Юля", 93),
-    new("Влад", 91),
-    new("Аня", 92),
-    new("Петро", 65),
-};
+// var students = new List<Student>
+// {
+//     new("Олег", 85),
+//     new("Юля", 93),
+//     new("Влад", 91),
+//     new("Аня", 92),
+//     new("Петро", 65),
+// };
 
-var goodStudents = students.Where(s => s.Grade > 80);
-Console.WriteLine("Оцінка > 80:");
-foreach (var s in goodStudents) Console.WriteLine($"- {s.Name}: {s.Grade}");
+// var goodStudents = students.Where(s => s.Grade > 80);
+// Console.WriteLine("Оцінка > 80:");
+// foreach (var s in goodStudents) Console.WriteLine($"- {s.Name}: {s.Grade}");
 
-var sortedNames = students.OrderByDescending(s => s.Grade).Select(s => s.Name);
-Console.WriteLine("\nІмена від найкращого до найгіршого:");
-Console.WriteLine(string.Join(", ", sortedNames));
+// var sortedNames = students.OrderByDescending(s => s.Grade).Select(s => s.Name);
+// Console.WriteLine("\nІмена від найкращого до найгіршого:");
+// Console.WriteLine(string.Join(", ", sortedNames));
 
-double averageGrade = students.Average(s => s.Grade);
-Console.WriteLine($"\nСередня оцінка: {averageGrade}");
+// double averageGrade = students.Average(s => s.Grade);
+// Console.WriteLine($"\nСередня оцінка: {averageGrade}");
 
-var topStudent = students.MaxBy(s => s.Grade);
-Console.WriteLine($"\nНайкращий студент: {topStudent?.Name} ({topStudent?.Grade})");
+// var topStudent = students.MaxBy(s => s.Grade);
+// Console.WriteLine($"\nНайкращий студент: {topStudent?.Name} ({topStudent?.Grade})");
 
-var groupedStudents = students.GroupBy(s => s.Grade);
-Console.WriteLine("\nГрупування по оцінці:");
-foreach (var group in groupedStudents)
-{
+// var groupedStudents = students.GroupBy(s => s.Grade);
+// Console.WriteLine("\nГрупування по оцінці:");
+// foreach (var group in groupedStudents)
+// {
 
-    var namesInGroup = string.Join(", ", group.Select(s => s.Name));
-    Console.WriteLine($"{{ {group.Key}: [{namesInGroup}] }}");
-}
-record Student(string Name, int Grade);
+//     var namesInGroup = string.Join(", ", group.Select(s => s.Name));
+//     Console.WriteLine($"{{ {group.Key}: [{namesInGroup}] }}");
+// }
+// record Student(string Name, int Grade);
